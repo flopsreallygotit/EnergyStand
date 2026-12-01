@@ -1,0 +1,27 @@
+profile = "configs/llm-vsegpt-gpt-5.4-mini-test.toml"
+manifest = "data/synthetic/nominal-v1.json"
+methods = ["L2", "L3"]
+response_retries = 5
+budget_rub = "500"
+reference_input_tokens = 260806
+reference_output_tokens = 33097
+
+[[models]]
+model_id = "openai/gpt-6-luna"
+prompt_per_unit = "0.033"
+completion_per_unit = "0.165"
+
+[[models]]
+model_id = "anthropic/claude-haiku-5.5-thinking-medium"
+prompt_per_unit = "0.03"
+completion_per_unit = "0.15"
+
+[[models]]
+model_id = "google/gemini-3.5-flash-lite-high"
+prompt_per_unit = "0.09"
+completion_per_unit = "0.75"
+
+[[models]]
+model_id = "z-ai/glm-5.3-low"
+prompt_per_unit = "0.40"
+completion_per_unit = "1.30"

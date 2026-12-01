@@ -1,0 +1,21 @@
+base_url = "https://api.vsegpt.ru/v1"
+model_id = "qwen/qwen3.6-35b-a3b"
+context_tokens = 256000
+api_key_env = "API_KEY"
+temperature = 0.0
+max_tokens = 2048
+timeout_s = 90.0
+seed = 1729
+replicates = 1
+workers = 3
+request_interval_s = 2.2
+max_requests = 12
+methods = ["L1R", "L2"]
+revisions = 2
+response_format = "json_object"
+
+[schedule]
+grid_minutes = 15
+max_segments = 8
+min_setpoint_c = 40.0
+max_setpoint_c = 80.0

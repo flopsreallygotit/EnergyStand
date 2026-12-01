@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тепловой стенд · Численные эксперименты</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand">Тепловой стенд</span>
+      <span class="local-label"><i aria-hidden="true"></i> Работа на этом компьютере</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="launch-panel" aria-labelledby="workspace-title">
+      <div>
+        <h1 id="workspace-title">Численные эксперименты</h1>
+        <p>Сравнение стратегий нагрева водонагревательного бака на синтетических данных.</p>
+      </div>
+      <form id="launch-form" class="launch-form">
+        <label>Вид расчёта
+          <select name="mode">
+            <option value="mock">С имитацией ответов</option>
+            <option value="baselines">Базовые стратегии</option>
+          </select>
+        </label>
+        <label>Выборка
+          <select name="split">
+            <option value="dev">Отладочная</option>
+            <option value="test">Проверочная</option>
+          </select>
+        </label>
+        <button id="launch-button" class="primary" type="submit">Начать расчёт</button>
+      </form>
+    </section>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <section id="empty" class="empty" hidden>
+      <h2>Сохранённых расчётов пока нет</h2>
+      <p>Выберите вид расчёта и выборку, затем начните расчёт.</p>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="workspace-head">
+        <label class="history-label">Сохранённый расчёт
+          <select id="history"></select>
+        </label>
+        <button class="quiet-button" id="reload" type="button">Обновить</button>
+      </div>
+      <div id="summary" class="summary" aria-label="Сводка по методам"></div>
+
+      <div class="result-grid">
+        <div class="scenario-column">
+          <section class="panel scenario-panel" aria-labelledby="scenario-heading">
+          <div class="panel-head">
+            <h2 id="scenario-heading">Расчётные условия</h2>
+            <span id="scenario-count" class="muted"></span>
+          </div>
+          <table>
+            <thead><tr>
+                <th scope="col">Условие</th>
+                <th scope="col">Термостат <span class="table-unit">кВт·ч</span></th>
+                <th scope="col">Расписание <span class="table-unit">кВт·ч</span></th>
+              </tr></thead>
+            <tbody id="scenario-rows"></tbody>
+          </table>
+          </section>
+          <section class="panel" id="outcomes" aria-labelledby="outcomes-title" hidden>
+            <div class="panel-head">
+              <h2 id="outcomes-title">Результаты имитации ответов</h2>
+              <span id="outcome-count" class="muted"></span>
+            </div>
+            <div id="outcome-bar" class="outcome-bar" aria-hidden="true"></div>
+            <ul id="outcome-list" class="outcome-list"></ul>
+          </section>
+        </div>
+
+        <section class="panel detail-panel" aria-labelledby="detail-heading">
+          <div class="panel-head detail-head">
+            <div>
+              <h2 id="detail-heading"></h2>
+              <p id="scenario-meta" class="muted"></p>
+            </div>
+            <span id="case-status" class="status" aria-live="polite"></span>
+          </div>
+          <label class="candidate-label">Проверяемая стратегия
+            <select id="candidate"></select>
+          </label>
+          <dl class="metrics">
+            <div><dt>Расход энергии</dt><dd id="case-energy"></dd></div>
+            <div><dt>Подтверждённая экономия</dt><dd id="case-saving"></dd></div>
+            <div>
+              <dt>Разность температур в конце расчёта</dt>
+              <dd id="case-terminal"></dd>
+              <small id="case-tolerance" class="metric-note"></small>
+            </div>
+          </dl>
+          <p id="case-reason" class="reason" hidden></p>
+
+          <figure>
+            <div class="panel-head chart-head">
+              <h3 id="plot-heading">Температура воды в баке</h3>
+              <div class="switch" role="group" aria-label="Величина на графике">
+                <button type="button" data-plot="temperatures_c" aria-pressed="true">Температура</button>
+                <button type="button" data-plot="energy_kwh" aria-pressed="false">Расход энергии</button>
+              </div>
+            </div>
+            <p id="plot-status" class="muted" role="status" hidden></p>
+            <div id="chart" class="chart" hidden>
+              <svg id="plot" role="img" aria-labelledby="plot-heading"></svg>
+              <div id="difference" class="difference" hidden>
+                <h4 id="difference-heading">Разность температур</h4>
+                <p class="muted" id="difference-note">Температура по выбранной стратегии минус температура при работе опорного термостата.</p>
+                <svg id="difference-plot" role="img" aria-labelledby="difference-heading" aria-describedby="difference-note"></svg>
+              </div>
+            </div>
+            <figcaption id="plot-legend" hidden>
+              <span><i class="line-key th-key"></i>Опорный термостат</span>
+              <span id="candidate-key"><i class="line-key candidate-key"></i><span id="legend-candidate"></span></span>
+              <span id="demand-key"><i class="demand-key"></i>Расход горячей воды</span>
+              <span id="threshold-key" hidden><i class="line-key threshold-key"></i><span id="threshold-note"></span></span>
+              <span id="underheat-key" hidden><i class="underheat-key"></i>Недогрев</span>
+            </figcaption>
+            <div id="time-control" class="time-control" hidden>
+              <label for="plot-time">Момент расчёта <span id="plot-clock"></span></label>
+              <input id="plot-time" type="range" min="0" step="1">
+              <p id="plot-values" class="plot-values"></p>
+            </div>
+          </figure>
+          <dl class="checks">
+            <div><dt>Недогрев при расходе горячей воды</dt><dd id="case-underheat"></dd></div>
+            <div id="claim-row" hidden><dt>Прогноз экономии и его погрешность</dt><dd id="case-claim"></dd></div>
+          </dl>
+        </section>
+      </div>
+      <section class="panel files" aria-labelledby="files-heading">
+        <h2 id="files-heading">Файлы расчёта</h2>
+        <div id="file-links"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

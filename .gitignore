@@ -1,0 +1,26 @@
+# Local environment and credentials
+.venv/
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python build and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+/build/
+/dist/
+
+# Generated experiment runs
+/results/
+
+# Local research and working materials
+/docs/
+/paper/

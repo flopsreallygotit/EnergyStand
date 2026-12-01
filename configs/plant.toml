@@ -1,0 +1,12 @@
+initial_temperature_c = 65.0
+ambient_c = 20.0
+inlet_c = 15.0
+
+[plant]
+mass_kg = 200.0
+specific_heat_j_kg_k = 4180.0
+efficiency = 1.0
+loss_w_k = 4.0
+max_power_w = 6000.0
+service_min_c = 55.0
+max_temperature_c = 85.0

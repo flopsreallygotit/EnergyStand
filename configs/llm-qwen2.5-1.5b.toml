@@ -1,0 +1,20 @@
+base_url = "http://127.0.0.1:8081/v1"
+model_id = "qwen2.5-1.5b-instruct-q4_k_m"
+model_revision = "91cad51170dc346986eccefdc2dd33a9da36ead9"
+weights_sha256 = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+server_version = "llama.cpp b12604"
+context_tokens = 8192
+temperature = 0.0
+max_tokens = 2048
+timeout_s = 240.0
+seed = 1729
+replicates = 1
+max_requests = 12
+revisions = 2
+response_format = "json_object"
+
+[schedule]
+grid_minutes = 15
+max_segments = 8
+min_setpoint_c = 40.0
+max_setpoint_c = 80.0

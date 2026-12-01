@@ -1,0 +1,10 @@
+[stress]
+loss_fraction = 0.20
+ambient_delta_c = 5.0
+inlet_delta_c = 3.0
+flow_fraction = 0.15
+
+[bootstrap]
+seed = 1729
+samples = 10000
+confidence = 0.95

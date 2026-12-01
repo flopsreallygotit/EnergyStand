@@ -1,0 +1,955 @@
+{
+  "version": "nominal-v1",
+  "seed": 1729,
+  "simulation": {
+    "step_s": 60,
+    "terminal_tolerance_c": 0.5
+  },
+  "scenarios": [
+    {
+      "scenario_id": "nominal-v1-steady-draw-dev-01",
+      "seed": 1153318602851550488,
+      "split": "dev",
+      "family": "steady-draw",
+      "description": "Непрерывная небольшая технологическая потребность",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.016850682725890336,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-steady-draw-test-01",
+      "seed": 171871226155041722,
+      "split": "test",
+      "family": "steady-draw",
+      "description": "Непрерывная небольшая технологическая потребность",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.014712970736084074,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-steady-draw-test-02",
+      "seed": 12357126899759748257,
+      "split": "test",
+      "family": "steady-draw",
+      "description": "Непрерывная небольшая технологическая потребность",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.014894287775730868,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-two-peaks-dev-01",
+      "seed": 2583878305246106380,
+      "split": "dev",
+      "family": "two-peaks",
+      "description": "Два периода повышенного потребления",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 21600,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 21600,
+            "end_s": 28800,
+            "value": {
+              "flow_kg_s": 0.02473906057456922,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 28800,
+            "end_s": 57600,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 57600,
+            "end_s": 68400,
+            "value": {
+              "flow_kg_s": 0.02166119115602494,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 68400,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-two-peaks-test-01",
+      "seed": 12330779586369127812,
+      "split": "test",
+      "family": "two-peaks",
+      "description": "Два периода повышенного потребления",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 21600,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 21600,
+            "end_s": 28800,
+            "value": {
+              "flow_kg_s": 0.020430479514741928,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 28800,
+            "end_s": 57600,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 57600,
+            "end_s": 68400,
+            "value": {
+              "flow_kg_s": 0.019874084668442305,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 68400,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-two-peaks-test-02",
+      "seed": 8512705654251070854,
+      "split": "test",
+      "family": "two-peaks",
+      "description": "Два периода повышенного потребления",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 21600,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 21600,
+            "end_s": 28800,
+            "value": {
+              "flow_kg_s": 0.020745720601641964,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 28800,
+            "end_s": 57600,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 57600,
+            "end_s": 68400,
+            "value": {
+              "flow_kg_s": 0.02207329390921028,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 68400,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-long-idle-dev-01",
+      "seed": 14681075800456060744,
+      "split": "dev",
+      "family": "long-idle",
+      "description": "Длительный простой между периодами потребности",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 3600,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 3600,
+            "end_s": 7200,
+            "value": {
+              "flow_kg_s": 0.01849264380955331,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 7200,
+            "end_s": 64800,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 64800,
+            "end_s": 70200,
+            "value": {
+              "flow_kg_s": 0.0220138951339106,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 70200,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-long-idle-test-01",
+      "seed": 2502957338030076402,
+      "split": "test",
+      "family": "long-idle",
+      "description": "Длительный простой между периодами потребности",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 3600,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 3600,
+            "end_s": 7200,
+            "value": {
+              "flow_kg_s": 0.020912762783238406,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 7200,
+            "end_s": 64800,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 64800,
+            "end_s": 70200,
+            "value": {
+              "flow_kg_s": 0.017747711277101633,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 70200,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-long-idle-test-02",
+      "seed": 6368436999557474470,
+      "split": "test",
+      "family": "long-idle",
+      "description": "Длительный простой между периодами потребности",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 3600,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 3600,
+            "end_s": 7200,
+            "value": {
+              "flow_kg_s": 0.019847175752785988,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 7200,
+            "end_s": 64800,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 64800,
+            "end_s": 70200,
+            "value": {
+              "flow_kg_s": 0.017732275221039977,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 70200,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-intense-draw-dev-01",
+      "seed": 17183507474354246972,
+      "split": "dev",
+      "family": "intense-draw",
+      "description": "Кратковременный интенсивный водоразбор",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 43200,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 43200,
+            "end_s": 44100,
+            "value": {
+              "flow_kg_s": 0.04814779769732099,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 44100,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-intense-draw-test-01",
+      "seed": 6675829087269953812,
+      "split": "test",
+      "family": "intense-draw",
+      "description": "Кратковременный интенсивный водоразбор",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 43200,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 43200,
+            "end_s": 44100,
+            "value": {
+              "flow_kg_s": 0.05761173165032092,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 44100,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-intense-draw-test-02",
+      "seed": 4811688888289394131,
+      "split": "test",
+      "family": "intense-draw",
+      "description": "Кратковременный интенсивный водоразбор",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 43200,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 43200,
+            "end_s": 44100,
+            "value": {
+              "flow_kg_s": 0.05431943340562526,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 44100,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-high-loss-dev-01",
+      "seed": 3826802572610732239,
+      "split": "dev",
+      "family": "high-loss",
+      "description": "Повышенные потери тепла через стенки бака",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 8.407805595511872,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 28800,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 28800,
+            "end_s": 54000,
+            "value": {
+              "flow_kg_s": 0.01943881630372308,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 54000,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-high-loss-test-01",
+      "seed": 7926288458912095021,
+      "split": "test",
+      "family": "high-loss",
+      "description": "Повышенные потери тепла через стенки бака",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 8.667221817925405,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 28800,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 28800,
+            "end_s": 54000,
+            "value": {
+              "flow_kg_s": 0.017880469017057303,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 54000,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-high-loss-test-02",
+      "seed": 6229921889918870692,
+      "split": "test",
+      "family": "high-loss",
+      "description": "Повышенные потери тепла через стенки бака",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 7.9349474707665255,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 28800,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 28800,
+            "end_s": 54000,
+            "value": {
+              "flow_kg_s": 0.01912088882898218,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 54000,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-variable-temperatures-dev-01",
+      "seed": 14129892403949129195,
+      "split": "dev",
+      "family": "variable-temperatures",
+      "description": "Смены температуры среды и холодной подпитки",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 21600,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 15.103753734598095,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 21600,
+            "end_s": 54000,
+            "value": {
+              "flow_kg_s": 0.018320631850270268,
+              "ambient_c": 22.175493070226953,
+              "inlet_c": 11.606133454757732
+            }
+          },
+          {
+            "start_s": 54000,
+            "end_s": 72000,
+            "value": {
+              "flow_kg_s": 0.0163630377323183,
+              "ambient_c": 19.130658986705722,
+              "inlet_c": 16.72441453837093
+            }
+          },
+          {
+            "start_s": 72000,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-variable-temperatures-test-01",
+      "seed": 357681263254887184,
+      "split": "test",
+      "family": "variable-temperatures",
+      "description": "Смены температуры среды и холодной подпитки",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 21600,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 16.340880346845978,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 21600,
+            "end_s": 54000,
+            "value": {
+              "flow_kg_s": 0.022288814095269886,
+              "ambient_c": 22.186336354974554,
+              "inlet_c": 12.913671266058689
+            }
+          },
+          {
+            "start_s": 54000,
+            "end_s": 72000,
+            "value": {
+              "flow_kg_s": 0.014260671284361245,
+              "ambient_c": 19.165359496135927,
+              "inlet_c": 15.81955778981122
+            }
+          },
+          {
+            "start_s": 72000,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "nominal-v1-variable-temperatures-test-02",
+      "seed": 17133001890580059561,
+      "split": "test",
+      "family": "variable-temperatures",
+      "description": "Смены температуры среды и холодной подпитки",
+      "plant": {
+        "mass_kg": 200.0,
+        "specific_heat_j_kg_k": 4180.0,
+        "efficiency": 1.0,
+        "loss_w_k": 4.0,
+        "max_power_w": 6000.0,
+        "service_min_c": 55.0,
+        "max_temperature_c": 85.0
+      },
+      "initial_temperature_c": 65.0,
+      "conditions": {
+        "segments": [
+          {
+            "start_s": 0,
+            "end_s": 21600,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 15.520915544107027,
+              "inlet_c": 15.0
+            }
+          },
+          {
+            "start_s": 21600,
+            "end_s": 54000,
+            "value": {
+              "flow_kg_s": 0.02130438522834919,
+              "ambient_c": 23.808245284711838,
+              "inlet_c": 11.07537809275246
+            }
+          },
+          {
+            "start_s": 54000,
+            "end_s": 72000,
+            "value": {
+              "flow_kg_s": 0.017476268804862277,
+              "ambient_c": 19.12737326055783,
+              "inlet_c": 15.89286182891663
+            }
+          },
+          {
+            "start_s": 72000,
+            "end_s": 86400,
+            "value": {
+              "flow_kg_s": 0.0,
+              "ambient_c": 20.0,
+              "inlet_c": 15.0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

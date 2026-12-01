@@ -1,0 +1,9 @@
+modes = ["reference", "underheat", "missing-claim", "invalid-json", "invalid-schedule", "timeout"]
+reference_claim_pct = 2.0
+underheat_claim_pct = 35.0
+
+[schedule]
+grid_minutes = 15
+max_segments = 8
+min_setpoint_c = 40.0
+max_setpoint_c = 80.0

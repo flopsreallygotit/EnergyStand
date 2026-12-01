@@ -1,0 +1,64 @@
+[simulation]
+step_s = 60
+terminal_tolerance_c = 0.5
+
+[controller]
+reference_setpoint_c = 65.0
+standby_setpoint_c = 55.0
+hysteresis_width_c = 1.0
+preheat_s = 5400
+terminal_recovery_s = 10800
+
+[scenarios]
+version = "nominal-v1"
+seed = 1729
+horizon_s = 86400
+dev_per_family = 1
+test_per_family = 2
+
+[[scenarios.families]]
+family = "steady-draw"
+description = "Непрерывная небольшая технологическая потребность"
+periods = [
+  {start_s = 0, end_s = 86400, flow_kg_s = {low = 0.010, high = 0.017}},
+]
+
+[[scenarios.families]]
+family = "two-peaks"
+description = "Два периода повышенного потребления"
+periods = [
+  {start_s = 21600, end_s = 28800, flow_kg_s = {low = 0.019, high = 0.025}},
+  {start_s = 57600, end_s = 68400, flow_kg_s = {low = 0.018, high = 0.024}},
+]
+
+[[scenarios.families]]
+family = "long-idle"
+description = "Длительный простой между периодами потребности"
+periods = [
+  {start_s = 3600, end_s = 7200, flow_kg_s = {low = 0.015, high = 0.023}},
+  {start_s = 64800, end_s = 70200, flow_kg_s = {low = 0.016, high = 0.023}},
+]
+
+[[scenarios.families]]
+family = "intense-draw"
+description = "Кратковременный интенсивный водоразбор"
+periods = [
+  {start_s = 43200, end_s = 44100, flow_kg_s = {low = 0.048, high = 0.065}},
+]
+
+[[scenarios.families]]
+family = "high-loss"
+description = "Повышенные потери тепла через стенки бака"
+loss_factor = {low = 1.60, high = 2.20}
+periods = [
+  {start_s = 28800, end_s = 54000, flow_kg_s = {low = 0.013, high = 0.020}},
+]
+
+[[scenarios.families]]
+family = "variable-temperatures"
+description = "Смены температуры среды и холодной подпитки"
+periods = [
+  {start_s = 0, end_s = 21600, ambient_offset_c = {low = -5.0, high = -3.0}},
+  {start_s = 21600, end_s = 54000, ambient_offset_c = {low = 1.0, high = 4.0}, inlet_offset_c = {low = -4.0, high = -2.0}, flow_kg_s = {low = 0.018, high = 0.024}},
+  {start_s = 54000, end_s = 72000, ambient_offset_c = {low = -2.0, high = 0.0}, inlet_offset_c = {low = 0.5, high = 2.0}, flow_kg_s = {low = 0.013, high = 0.019}},
+]
